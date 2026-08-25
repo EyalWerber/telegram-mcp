@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-mcp"
+version = "0.1.0"
+description = "Read images out of one Telegram group, as an MCP server."
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=2.0",
+    "telethon>=1.36",
+    "pillow>=10",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+telegram-mcp = "telegram_mcp.server:main"
+telegram-mcp-login = "telegram_mcp.login:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

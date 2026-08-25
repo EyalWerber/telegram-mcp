@@ -1,0 +1,6 @@
+.env
+session/
+images/
+.venv/
+__pycache__/
+*.egg-info/
